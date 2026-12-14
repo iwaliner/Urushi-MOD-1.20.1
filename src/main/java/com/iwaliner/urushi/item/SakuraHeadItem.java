@@ -15,7 +15,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.common.extensions.IForgeItem;
 
 import javax.annotation.Nullable;
@@ -32,7 +31,6 @@ public class SakuraHeadItem extends Item implements Equipable, IForgeItem {
     public SakuraHeadItem(String s, Properties p_41383_) {
         super(p_41383_);
         string = s;
-        DispenserBlock.registerBehavior(this, DISPENSE_ITEM_BEHAVIOR);
     }
 
     public InteractionResultHolder<ItemStack> use(Level p_41137_, Player p_41138_, InteractionHand p_41139_) {
