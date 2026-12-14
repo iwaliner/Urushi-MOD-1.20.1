@@ -30,7 +30,6 @@ public class CushionItem extends Item {
     public CushionItem(DyeColor dyeColor, Properties p_i48487_1_) {
         super(p_i48487_1_);
         this.color=dyeColor;
-        DispenserBlock.registerBehavior(this, DISPENSE_ITEM_BEHAVIOR);
     }
     public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new DefaultDispenseItemBehavior() {
         protected ItemStack execute(BlockSource source, ItemStack stack) {

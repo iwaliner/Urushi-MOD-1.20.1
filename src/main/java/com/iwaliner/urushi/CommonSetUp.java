@@ -2,138 +2,139 @@ package com.iwaliner.urushi;
 
 import com.iwaliner.urushi.block.ChiseledLacquerLogBlock;
 import com.iwaliner.urushi.block.SenbakokiBlock;
+import com.iwaliner.urushi.item.CushionItem;
+import com.iwaliner.urushi.item.PlaceableFoodItem;
+import com.iwaliner.urushi.item.SakuraHeadItem;
+import com.iwaliner.urushi.item.VisualizationGogglesItem;
+import com.iwaliner.urushi.item.WearableItem;
 import com.iwaliner.urushi.network.NetworkAccess;
 import com.iwaliner.urushi.recipe.SenbakokiRecipe;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
-import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
-import net.minecraft.data.recipes.SpecialRecipeBuilder;
-import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.FastColor;
-import net.minecraft.util.Mth;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.VersionChecker;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.forgespi.language.IConfigurable;
-import net.minecraftforge.forgespi.language.IModFileInfo;
-import net.minecraftforge.forgespi.language.IModInfo;
-import net.minecraftforge.forgespi.locating.ForgeFeature;
-import net.minecraftforge.forgespi.locating.IModFile;
-import net.minecraftforge.resource.PathPackResources;
-import org.apache.maven.artifact.versioning.ArtifactVersion;
-import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
+import net.minecraftforge.registries.ForgeRegistries;
 
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-
 
 @Mod.EventBusSubscriber(modid = ModCoreUrushi.ModID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class CommonSetUp {
 
+    private static final DefaultDispenseItemBehavior DEFAULT_DISPENSE_ITEM_BEHAVIOR = new DefaultDispenseItemBehavior();
+
     @SubscribeEvent
-    public static void CommonSetUpEvent(FMLCommonSetupEvent event) {
-        SpawnPlacements.register(EntityRegister.Ghost.get(),SpawnPlacements.Type.ON_GROUND, Heightmap.Types.WORLD_SURFACE, Monster::checkMonsterSpawnRules);
-        NetworkAccess.register();
+    public static void commonSetUp(FMLCommonSetupEvent event) {
 
-        DispenserBlock.registerBehavior(ItemAndBlockRegister.empty_bamboo_cup.get().asItem(), new OptionalDispenseItemBehavior() {
-            private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-            private ItemStack takeLiquid(BlockSource p_123447_, ItemStack p_123448_, ItemStack p_123449_) {
-                p_123448_.shrink(1);
-                if (p_123448_.isEmpty()) {
-                    p_123447_.getLevel().gameEvent((Entity)null, GameEvent.FLUID_PICKUP, p_123447_.getPos());
-                    return p_123449_.copy();
-                } else {
-                    if (p_123447_.<DispenserBlockEntity>getEntity().addItem(p_123449_.copy()) < 0) {
-                        this.defaultDispenseItemBehavior.dispense(p_123447_, p_123449_.copy());
-                    }
-
-                    return p_123448_;
-                }
-            }
-
-            public ItemStack execute(BlockSource p_123444_, ItemStack p_123445_) {
-                this.setSuccess(false);
-                ServerLevel serverlevel = p_123444_.getLevel();
-                BlockPos blockpos = p_123444_.getPos().relative(p_123444_.getBlockState().getValue(DispenserBlock.FACING));
-                BlockState blockstate = serverlevel.getBlockState(blockpos);
-                if (serverlevel.getFluidState(blockpos).is(FluidTags.WATER)) {
-                    this.setSuccess(true);
-                    return this.takeLiquid(p_123444_, p_123445_,new ItemStack(ItemAndBlockRegister.water_bamboo_cup.get()));
-                } else {
-                    return super.execute(p_123444_, p_123445_);
-                }
-            }
+        event.enqueueWork(() -> { // thread-safe implement
+            SpawnPlacements.register(EntityRegister.Ghost.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.WORLD_SURFACE, Monster::checkMonsterSpawnRules);
+            NetworkAccess.register();
+            registerDispenserBehaviors();
         });
-        DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
+    }
+
+    private static void registerDispenserBehaviors() {
+        registerEmptyBambooCupBehavior();
+        registerBowlBehavior();
+        registerRiceCropBehavior();
+        registerItemClassBehaviors();
+    }
+
+    private static void registerEmptyBambooCupBehavior() {
+        DispenserBlock.registerBehavior(ItemAndBlockRegister.empty_bamboo_cup.get().asItem(),
+            new OptionalDispenseItemBehavior() {
+                private ItemStack takeLiquid(BlockSource source, ItemStack input, ItemStack result) {
+                    input.shrink(1);
+                    if (input.isEmpty()) {
+                        source.getLevel().gameEvent(null, GameEvent.FLUID_PICKUP, source.getPos());
+                        return result.copy();
+                    }
+                    if (source.<DispenserBlockEntity>getEntity().addItem(result.copy()) < 0) {
+                        DEFAULT_DISPENSE_ITEM_BEHAVIOR.dispense(source, result.copy());
+                    }
+                    return input;
+                }
+
+                @Override
+                protected ItemStack execute(BlockSource source, ItemStack stack) {
+                    setSuccess(false);
+                    ServerLevel level = source.getLevel();
+                    BlockPos targetPos = source.getPos()
+                            .relative(source.getBlockState().getValue(DispenserBlock.FACING));
+                    if (level.getFluidState(targetPos).is(FluidTags.WATER)) {
+                        setSuccess(true);
+                        return takeLiquid(source, stack,
+                                new ItemStack(ItemAndBlockRegister.water_bamboo_cup.get()));
+                    }
+                    return super.execute(source, stack);
+                }
+            });
+    }
+
+    private static void registerBowlBehavior() {
         DispenserBlock.registerBehavior(Items.BOWL, new OptionalDispenseItemBehavior() {
+            @Override
             protected ItemStack execute(BlockSource source, ItemStack stack) {
                 Level level = source.getLevel();
-                Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
-                BlockPos blockpos = source.getPos().relative(direction);
-                BlockState blockstate = level.getBlockState(blockpos);
-                if (blockstate.getBlock() instanceof ChiseledLacquerLogBlock) {
-                    if (blockstate.getValue(ChiseledLacquerLogBlock.FILLED)) {
-                        this.setSuccess(true);
+                BlockPos targetPos = source.getPos()
+                        .relative(source.getBlockState().getValue(DispenserBlock.FACING));
+                BlockState targetState = level.getBlockState(targetPos);
+                if (targetState.getBlock() instanceof ChiseledLacquerLogBlock) {
+                    if (targetState.getValue(ChiseledLacquerLogBlock.FILLED)) {
+                        setSuccess(true);
                         stack.shrink(1);
-                        level.setBlockAndUpdate(blockpos, ItemAndBlockRegister.chiseled_lacquer_log.get().defaultBlockState().setValue(ChiseledLacquerLogBlock.FILLED, Boolean.valueOf(false)).setValue(ChiseledLacquerLogBlock.FACING, blockstate.getValue(ChiseledLacquerLogBlock.FACING)));
-                        level.gameEvent(null, GameEvent.BLOCK_PLACE, blockpos);
-                        defaultDispenseItemBehavior.dispense(source, new ItemStack(ItemAndBlockRegister.raw_urushi_ball.get()).copy());
-
+                        level.setBlockAndUpdate(targetPos,
+                                ItemAndBlockRegister.chiseled_lacquer_log.get().defaultBlockState()
+                                        .setValue(ChiseledLacquerLogBlock.FILLED, false)
+                                        .setValue(ChiseledLacquerLogBlock.FACING,
+                                                targetState.getValue(ChiseledLacquerLogBlock.FACING)));
+                        level.gameEvent(null, GameEvent.BLOCK_PLACE, targetPos);
+                        DEFAULT_DISPENSE_ITEM_BEHAVIOR.dispense(source,
+                                new ItemStack(ItemAndBlockRegister.raw_urushi_ball.get()));
                     }
                     return stack;
                 }
                 return super.execute(source, stack);
             }
         });
+    }
 
-
+    private static void registerRiceCropBehavior() {
         DispenserBlock.registerBehavior(ItemAndBlockRegister.rice_crop.get(), new OptionalDispenseItemBehavior() {
+            @Override
             protected ItemStack execute(BlockSource source, ItemStack stack) {
                 Level level = source.getLevel();
-                Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
-                BlockPos blockpos = source.getPos().relative(direction);
-                BlockState blockstate = level.getBlockState(blockpos);
-                if (blockstate.getBlock() instanceof SenbakokiBlock) {
-                    Optional<SenbakokiRecipe> recipe = Optional.of(level.getRecipeManager() )
-                            .flatMap(manager -> manager.getRecipeFor(RecipeTypeRegister.SenbakokiRecipe, new SimpleContainer(stack), level));
+                BlockPos targetPos = source.getPos()
+                        .relative(source.getBlockState().getValue(DispenserBlock.FACING));
+                BlockState targetState = level.getBlockState(targetPos);
+                if (targetState.getBlock() instanceof SenbakokiBlock) {
+                    Optional<SenbakokiRecipe> recipe = Optional.of(level.getRecipeManager())
+                            .flatMap(manager -> manager.getRecipeFor(
+                                    RecipeTypeRegister.SenbakokiRecipe, new SimpleContainer(stack), level));
                     if (recipe.isPresent()) {
-                        this.setSuccess(true);
+                        setSuccess(true);
                         stack.shrink(1);
-                        defaultDispenseItemBehavior.dispense(source, recipe.get().getResultItem().copy());
-                        for(int i=0;i<recipe.get().getSubResultItems().size();i++) {
-                            defaultDispenseItemBehavior.dispense(source, recipe.get().getSubResultItems().get(i).copy());
+                        DEFAULT_DISPENSE_ITEM_BEHAVIOR.dispense(source, recipe.get().getResultItem().copy());
+                        for (ItemStack subResult : recipe.get().getSubResultItems()) {
+                            DEFAULT_DISPENSE_ITEM_BEHAVIOR.dispense(source, subResult.copy());
                         }
                         return stack;
                     }
@@ -141,11 +142,25 @@ public class CommonSetUp {
                 return super.execute(source, stack);
             }
         });
-
-
-
-
     }
 
-
+    private static void registerItemClassBehaviors() {
+        for (Item item : ForgeRegistries.ITEMS) {
+            ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
+            if (id == null || !ModCoreUrushi.ModID.equals(id.getNamespace())) {
+                continue;
+            }
+            if (item instanceof CushionItem) {
+                DispenserBlock.registerBehavior(item, CushionItem.DISPENSE_ITEM_BEHAVIOR);
+            } else if (item instanceof PlaceableFoodItem) {
+                DispenserBlock.registerBehavior(item, PlaceableFoodItem.DISPENSE_ITEM_BEHAVIOR);
+            } else if (item instanceof WearableItem) {
+                DispenserBlock.registerBehavior(item, WearableItem.DISPENSE_ITEM_BEHAVIOR);
+            } else if (item instanceof VisualizationGogglesItem) {
+                DispenserBlock.registerBehavior(item, VisualizationGogglesItem.DISPENSE_ITEM_BEHAVIOR);
+            } else if (item instanceof SakuraHeadItem) {
+                DispenserBlock.registerBehavior(item, SakuraHeadItem.DISPENSE_ITEM_BEHAVIOR);
+            }
+        }
+    }
 }
