@@ -1,0 +1,24 @@
+{
+  "name": "桂竹",
+  "category": "urushi:nature",
+  "icon": "urushi:japanese_timber_bamboo",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "桂竹會在森林生態域中自然生成，也可通過原版竹子進行合成。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "竹子裡不會有輝夜公主的……吧？",
+      "images": [
+        "urushi:textures/gui/patchouli/japanese_timber_bamboo.png"
+      ]
+    }
+    
+  ]
+}
