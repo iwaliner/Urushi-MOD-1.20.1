@@ -1,0 +1,6 @@
+{
+  "name": "法術要素",
+  "description": "本段主要介紹了Urushi的法術系統內容。$(br2)實際操作中有五種元素的法術，由於內容大同小異，本書中將全部以木氣元素為例進行介紹。",
+  "icon": "urushi:earth_element_magatama",
+  "sortnum": 10
+}

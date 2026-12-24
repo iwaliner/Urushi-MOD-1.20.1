@@ -1,0 +1,26 @@
+{
+  "name": "狐火",
+  "category": "urushi:magic",
+  "icon": "urushi:kitsunebi",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 15,
+  "pages": [
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:kitsunebi",
+        "count": 1
+      },
+      "text": "狐火，又稱鬼火，是一種看不見的光源。右鍵點選方塊以放置，或對空中使用以投擲並放置狐火。$(br2)狐狸在食用油豆腐後會產生狐火，此時可以用其他物品從狐狸的口中將狐火取出。$(br2)在食用狐火時，工具欄內必須存在靈力存量不小於10的火氣勾玉。"
+    },
+     {
+      "type": "patchouli:image",
+      "text": "手持狐火時，會以粒子顯示附近的狐火所在的位置。",
+      "images": [
+        "urushi:textures/gui/patchouli/kitsunebi.png"
+      ]
+    }
+  ]
+}

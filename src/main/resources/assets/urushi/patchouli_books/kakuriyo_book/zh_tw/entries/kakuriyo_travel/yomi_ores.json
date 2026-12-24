@@ -1,0 +1,22 @@
+{
+  "name": "黃泉礦",
+  "category": "urushi:kakuriyo_travel",
+  "icon": "urushi:yomi_gold_ore",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "當採掘褐鐵礦、黃銅礦、黃泉金礦或翡翠礦時，哪怕沒有幸運附魔也可以獲得複數個原礦物品。$(br2)褐鐵礦會掉落鐵原礦與地獄石英；而黃銅礦會掉落鐵原礦與銅原礦。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "鑿穿地府！",
+      "images": [
+        "urushi:textures/gui/patchouli/yomi_ore.png"
+      ]
+    }
+  ]
+}
