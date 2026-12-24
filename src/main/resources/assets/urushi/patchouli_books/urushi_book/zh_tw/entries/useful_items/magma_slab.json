@@ -1,0 +1,23 @@
+{
+  "name": "岩漿塊半磚",
+  "category": "urushi:useful_items",
+  "icon": "urushi:magma_slab",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "處死怪物時總是想要個半透明方塊，好讓底下的漏斗接著，但原版岩漿塊卻礙手礙腳的？岩漿塊半磚幫您忙！$(br2)此外，還有岩漿塊階梯供您選擇。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:magma_slab",
+      "text": ""
+    }
+    
+  ]
+}

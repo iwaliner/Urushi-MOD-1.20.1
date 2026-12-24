@@ -1,0 +1,23 @@
+{
+  "name": "七厘烤爐",
+  "category": "urushi:magic",
+  "icon": "urushi:shichirin",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 30,
+  "pages": [
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:shichirin",
+        "count": 1
+      },
+      "text": "使用七厘烤爐可以代替營火烤製食物，並使食物帶有額外的藥水效果。$(br2)將煤炭、木炭等右鍵烤爐或透過漏斗從側面輸入到烤爐中之後，再使用打火石點火。那之後，使用團扇來調節烤爐的火力。"
+    },
+     {
+      "type": "text",
+      "text": "烤製後的食物會帶有「夾生」、「完美」、「過火」三種之一的說明，食用不同說明的食物時會賦予玩家不同的效果。其中，「夾生」會給予飢餓效果、「完美」會給予回復效果、「過火」會給予劇毒效果。$(br2)表示上標註的等級越高，對應的效果就越強。 「完美 等級5」的情況下，還會額外賦予吸收效果。"
+    }
+  ]
+}

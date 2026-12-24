@@ -1,0 +1,57 @@
+{
+  "name": "生漆與色漆",
+  "category": "urushi:nature",
+  "icon": "urushi:raw_urushi_ball",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 10,
+  "pages": [
+  {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:chiseled_lacquer_log",
+        "count": 1
+      },
+      "text": "在製作朱漆與黑漆之前，先製備一些生漆。首先，使用燧石或工具等右鍵漆木原木，將其變為切割的漆木原木。$(br2)下一頁繼續。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "使用燧石或鏟、斧、鎬、劍、鋤右鍵",
+      "images": [
+        "urushi:textures/gui/patchouli/chiseled_lacquer_tree.png"
+      ]
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:raw_urushi_ball",
+        "count": 1
+      },
+      "text": "一定時間後，隔開的漆木原木的正面的材質將會改變。$(br2)這時候使用碗右鍵就可以獲得生漆了。$(br2)當然，也可以使用發射器向漆木原木發射碗，以達到自動化。$(br2)下一頁繼續。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "",
+      "images": [
+        "urushi:textures/gui/patchouli/raw_urushi.png"
+      ]
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:red_urushi_ball",
+        "count": 1
+      },
+      "text": "使用紅色或黑色染料來合成對應的小份染料後，就可以和生漆合成出朱漆或黑漆了。$(br2)朱漆和黑漆可以和木材等合成後，可以添上獨有的色彩。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "朱漆是地位的象徵！",
+      "recipe": "urushi:red_urushi_planks",
+      "text": ""
+    }
+    
+  ]
+}

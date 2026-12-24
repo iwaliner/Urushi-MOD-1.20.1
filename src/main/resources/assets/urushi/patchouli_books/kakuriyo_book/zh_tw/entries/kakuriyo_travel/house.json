@@ -1,0 +1,24 @@
+{
+  "name": "民居",
+  "category": "urushi:kakuriyo_travel",
+  "icon": "urushi:thatched_block",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 40,
+"pages": [
+    {
+      "type": "patchouli:text",
+      "text": "幽世維度中會生成民居，每個民居里會生成2個寶箱。$(br2)也許可以從這裡獲得難得一見的繡球花…？"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "這就是民居了",
+      "images": [
+        "urushi:textures/gui/patchouli/kakuriyo_house.png"
+      ]
+    }
+    
+  ]
+}

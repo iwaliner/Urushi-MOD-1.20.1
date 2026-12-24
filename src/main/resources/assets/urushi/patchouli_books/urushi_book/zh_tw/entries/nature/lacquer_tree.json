@@ -1,0 +1,24 @@
+{
+  "name": "漆樹",
+  "category": "urushi:nature",
+  "icon": "urushi:lacquer_sapling",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "漆樹在森林生態域中自然生成，由於生成機率較低且容易與橡樹混淆，請仔細留意。$(br2)漆樹樹苗除了從漆樹樹葉中自然掉落外，還可以在戰利品箱、地牢寶箱或平原村莊的箱子裡獲得。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "一切的開始",
+      "images": [
+        "urushi:textures/gui/patchouli/lacquer_tree.png"
+      ]
+    }
+    
+  ]
+}

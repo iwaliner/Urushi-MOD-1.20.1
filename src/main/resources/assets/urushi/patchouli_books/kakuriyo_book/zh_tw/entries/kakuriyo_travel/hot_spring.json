@@ -1,0 +1,28 @@
+{
+  "name": "溫泉",
+  "category": "urushi:kakuriyo_travel",
+  "icon": "urushi:hot_spring_water_bucket",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:hot_spring_water_bucket",
+        "count": 1
+      },
+      "text": "幽世維度內將會隨機生成凝灰岩與溫泉。浸泡在溫泉中的生物（或是死物？）將會被賦予生命恢復效果。$(br2)用水桶盛取溫泉水後，也可像無限水一樣建造無限溫泉水。此外，在溫泉水中投入（不是摔入）雞蛋還可以獲得溫泉蛋。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "泡去煩惱，泡去疲勞",
+      "images": [
+        "urushi:textures/gui/patchouli/onsen.png"
+      ]
+    }
+    
+  ]
+}

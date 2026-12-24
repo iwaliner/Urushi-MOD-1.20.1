@@ -1,0 +1,25 @@
+{
+  "name": "鬼燈球火把",
+  "category": "urushi:kakuriyo_travel",
+  "icon": "urushi:lantern_plant_torch",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:lantern_plant_torch",
+        "count": 1
+      },
+      "text": "由鬼燈球所製作的光源，可以產生亮度為15的光（原版火把為亮度14）。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:lantern_plant_torch",
+      "text": ""
+    }
+  ]
+}

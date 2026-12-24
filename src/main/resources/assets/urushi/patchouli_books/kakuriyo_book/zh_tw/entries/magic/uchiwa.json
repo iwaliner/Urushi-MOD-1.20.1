@@ -1,0 +1,19 @@
+{
+  "name": "團扇",
+  "category": "urushi:magic",
+  "icon": "urushi:uchiwa",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 25,
+  "pages": [
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:uchiwa",
+        "count": 1
+      },
+      "text": "使用團扇可以一下子吹飛附近大量的草、花以及樹葉，還可以調整七厘烤爐的火焰。$(br2)使用團扇需要消耗木氣靈力，因此物品欄內需要有存有靈力的木氣勾玉。"
+    }
+  ]
+}

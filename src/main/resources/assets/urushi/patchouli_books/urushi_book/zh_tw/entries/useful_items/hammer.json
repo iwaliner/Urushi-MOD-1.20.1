@@ -1,0 +1,28 @@
+{
+  "name": "鐵鎚",
+  "category": "urushi:useful_items",
+  "icon": "urushi:hammer",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 40,
+  "pages": [
+   {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:hammer",
+        "count": 1
+      },
+      "text": "鐵鎚不僅可以鍛造打刀，還可以改變一部分方塊的連接。$(br2)例如各類連通玻璃方塊（或玻璃片）、以及帶有木框的各類方塊等，預設狀態下帶有連接材質。按下C鍵以切換放置的方塊是否會與預設狀態下的方塊連接。$(br2)使用鐵鎚右鍵可以將方塊在兩種狀態下切換。"
+    },
+      {
+      "type": "patchouli:image",
+      "text": "被說明搞昏了？實際試試就知道了",
+      "images": [
+        "urushi:textures/gui/patchouli/framed_blocks.png"
+      ]
+    }
+    
+  ]
+}

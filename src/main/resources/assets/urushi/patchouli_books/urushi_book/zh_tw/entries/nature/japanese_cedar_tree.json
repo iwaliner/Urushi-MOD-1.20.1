@@ -1,0 +1,24 @@
+{
+  "name": "柳杉樹",
+  "category": "urushi:nature",
+  "icon": "urushi:japanese_cedar_sapling",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "柳杉樹在針葉林或幽世生態域自然生成。$(br2)將4個柳杉樹苗擺成2x2的形狀後，可以種出大型柳杉樹。$(br2)柳杉木及其產品的色澤沉著冷靜，方便搭建日式建築。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "柳杉與扁柏，花粉症的幕後黑手",
+      "images": [
+        "urushi:textures/gui/patchouli/japanese_cedar_tree.png"
+      ]
+    }
+    
+  ]
+}
