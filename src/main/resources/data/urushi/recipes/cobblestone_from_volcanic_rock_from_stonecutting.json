@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "urushi:uncooled_volcanic_rock"
+  },
+  "result": "minecraft:cobblestone",
+  "count": 1
+}

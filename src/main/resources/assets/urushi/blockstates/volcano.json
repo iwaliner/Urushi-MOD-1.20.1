@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "urushi:block/volcano"
+    },
+    "lit=true": {
+      "model": "urushi:block/volcano_lit"
+    }
+  }
+}

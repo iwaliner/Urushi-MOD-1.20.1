@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "urushi:japanese_timber_bamboo"
+  },
+  "result": "urushi:bamboo_cup",
+  "count": 2
+}

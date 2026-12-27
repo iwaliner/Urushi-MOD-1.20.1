@@ -1,0 +1,11 @@
+{
+  "type": "urushi:frying",
+  "ingredients": [
+  {
+    "item": "minecraft:wheat"
+    }
+  ],
+  "result": {
+  "item":"urushi:fried_ball"
+  }
+}

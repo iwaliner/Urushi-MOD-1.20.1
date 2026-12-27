@@ -1,0 +1,21 @@
+{
+  "type": "urushi:earth_element_crafting",
+  "ingredients": [
+  {
+    "item": "urushi:earth_enhanced_jadeite"
+    },
+    {
+"item": "minecraft:blackstone"
+    },
+    {
+"item": "minecraft:magma_block"
+    },
+    {
+   "item": "minecraft:blackstone"
+    }
+  ],
+  "result": {
+  "item":"urushi:volcano"
+  },
+  "reiryoku": 200
+}

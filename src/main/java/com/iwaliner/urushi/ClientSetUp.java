@@ -6,6 +6,8 @@ import com.iwaliner.urushi.blockentity.screen.*;
 import com.iwaliner.urushi.entiity.food.model.*;
 import com.iwaliner.urushi.entiity.food.renderer.*;
 import com.iwaliner.urushi.entiity.model.CushionModel;
+import com.iwaliner.urushi.entiity.model.JapaneseRaccoonDogModel;
+import com.iwaliner.urushi.entiity.model.JapaneseRaccoonDogMorphedCreeperModel;
 import com.iwaliner.urushi.entiity.model.OniModel;
 import com.iwaliner.urushi.entiity.renderer.*;
 import com.iwaliner.urushi.item.screen.DrawstringBagScreen;
@@ -72,6 +74,8 @@ public class ClientSetUp {
     public static final ModelLayerLocation TOKKURI = new ModelLayerLocation(new ResourceLocation(ModCoreUrushi.ModID, "tokkuri_food"), "tokkuri_food");
     public static final ModelLayerLocation OCHOKO = new ModelLayerLocation(new ResourceLocation(ModCoreUrushi.ModID, "ochoko_food"), "ochoko_food");
     public static final ModelLayerLocation MANDARIN = new ModelLayerLocation(new ResourceLocation(ModCoreUrushi.ModID, "mandarin_food"), "mandarin_food");
+    public static final ModelLayerLocation JAPANESE_RACCOON_DOG = new ModelLayerLocation(new ResourceLocation(ModCoreUrushi.ModID, "japanese_raccoon_dog"), "japanese_raccoon_dog");
+    public static final ModelLayerLocation JAPANESE_RACCOON_DOG_MORPHED_CREEPER = new ModelLayerLocation(new ResourceLocation(ModCoreUrushi.ModID, "japanese_raccoon_dog_morphed_creeper"), "japanese_raccoon_dog_morphed_creeper");
 
 
     public static KeyMapping connectionKey = new ToggleKeyMappingPlus("key.urushi.connectionKey", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, "key.urushi.category");
@@ -90,6 +94,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(EntityRegister.GyudonFoodEntity.get(), GyudonFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.ButadonFoodEntity.get(), ButadonFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.KitsuneUdonFoodEntity.get(), KitsuneUdonFoodRenderer::new);
+        event.registerEntityRenderer(EntityRegister.TanukiUdonFoodEntity.get(), TanukiUdonFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.KaraageFoodEntity.get(), KaraageFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.TofuFoodEntity.get(), TofuFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.AburaageFoodEntity.get(), AburaageFoodRenderer::new);
@@ -141,6 +146,8 @@ public class ClientSetUp {
         event.registerEntityRenderer(EntityRegister.CookedSweetfishWithSaltFoodEntity.get(), CookedSweetfishWithSaltFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.YakitoriFoodEntity.get(), YakitoriFoodRenderer::new);
         event.registerEntityRenderer(EntityRegister.ExperienceDroppableFallingAnvil.get(), ExperienceDroppableAnvilRenderer::new);
+        event.registerEntityRenderer(EntityRegister.JapaneseRaccoonDog.get(), JapaneseRaccoonDogRenderer::new);
+        event.registerEntityRenderer(EntityRegister.JapaneseRaccoonDogMorphedCreeper.get(), JapaneseRaccoonDogMorphedCreeperRenderer::new);
         //event.registerEntityRenderer(EntityRegister.TestPowerMinecart.get(),  (p_174088_) -> {return new MinecartRenderer<>(p_174088_, ModelLayers.CHEST_MINECART);});
 
     }
@@ -170,8 +177,8 @@ public class ClientSetUp {
         event.registerLayerDefinition(OCHOKO, OchokoFoodModel::createBodyLayer);
         event.registerLayerDefinition(SWEETFISH, SweetfishFoodModel::createBodyLayer);
         event.registerLayerDefinition(YAKITORI, YakitoriFoodModel::createBodyLayer);
-
-
+        event.registerLayerDefinition(JAPANESE_RACCOON_DOG, JapaneseRaccoonDogModel::createBodyLayer);
+        event.registerLayerDefinition(JAPANESE_RACCOON_DOG_MORPHED_CREEPER, JapaneseRaccoonDogMorphedCreeperModel::createBodyLayer);
     }
     @SubscribeEvent
     public static void registerItemColorEvent(RegisterColorHandlersEvent.Item event) {
@@ -350,6 +357,7 @@ public class ClientSetUp {
         ModCoreUrushi.urushiTabContents.add(ItemAndBlockRegister.ghost_spawn_egg);
         ModCoreUrushi.urushiTabContents.add(ItemAndBlockRegister.giant_skeleton_spawn_egg);
         ModCoreUrushi.urushiTabContents.add(ItemAndBlockRegister.kakuriyo_villager_spawn_egg);
+        ModCoreUrushi.urushiTabContents.add(ItemAndBlockRegister.japanese_raccoon_dog_spawn_egg);
 
 
         /**jsonファイルを自動生成するために開発環境のパスを登録*/

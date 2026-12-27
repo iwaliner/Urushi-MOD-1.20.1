@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "urushi:uncooled_plutonic_rock"
+  },
+  "result": "urushi:cobbled_yomi_stone",
+  "count": 1
+}

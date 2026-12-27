@@ -61,6 +61,12 @@
   ],
   "spawners": {
     "creature": [
+    {
+        "type": "urushi:japanese_raccoon_dog",
+        "weight": 100,
+        "minCount": 2,
+        "maxCount": 4
+      },
       {
         "type": "minecraft:rabbit",
         "weight": 100,

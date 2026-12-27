@@ -2,7 +2,7 @@
   "parent": "urushi:obtain_emitter_tier1",
   "display": {
     "icon": {
-      "item": "urushi:wood_element_crafting_table_tier1"
+      "item": "urushi:wood_element_crafting_table"
     },
     "title": {
       "translate": "advancements.urushi.crafting_table_tier1.title"
@@ -22,7 +22,7 @@
         "items": [
           {
             "items": [
-              "urushi:wood_element_crafting_table_tier1"
+              "urushi:wood_element_crafting_table"
             ]
           }
         ]
@@ -34,7 +34,7 @@
         "items": [
           {
             "items": [
-              "urushi:fire_element_crafting_table_tier1"
+              "urushi:fire_element_crafting_table"
             ]
           }
         ]
@@ -46,7 +46,7 @@
         "items": [
           {
             "items": [
-              "urushi:earth_element_crafting_table_tier1"
+              "urushi:earth_element_crafting_table"
             ]
           }
         ]
@@ -58,7 +58,7 @@
         "items": [
           {
             "items": [
-              "urushi:metal_element_crafting_table_tier1"
+              "urushi:metal_element_crafting_table"
             ]
           }
         ]
@@ -70,7 +70,7 @@
         "items": [
           {
             "items": [
-              "urushi:water_element_crafting_table_tier1"
+              "urushi:water_element_crafting_table"
             ]
           }
         ]
