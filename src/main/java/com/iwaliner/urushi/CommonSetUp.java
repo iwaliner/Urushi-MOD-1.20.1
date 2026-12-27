@@ -2,6 +2,7 @@ package com.iwaliner.urushi;
 
 import com.iwaliner.urushi.block.ChiseledLacquerLogBlock;
 import com.iwaliner.urushi.block.SenbakokiBlock;
+import com.iwaliner.urushi.entiity.AbstractJapaneseRaccoonDogEntity;
 import com.iwaliner.urushi.network.NetworkAccess;
 import com.iwaliner.urushi.recipe.SenbakokiRecipe;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -23,7 +24,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.HoneycombItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -64,6 +68,7 @@ public class CommonSetUp {
     @SubscribeEvent
     public static void CommonSetUpEvent(FMLCommonSetupEvent event) {
         SpawnPlacements.register(EntityRegister.Ghost.get(),SpawnPlacements.Type.ON_GROUND, Heightmap.Types.WORLD_SURFACE, Monster::checkMonsterSpawnRules);
+        SpawnPlacements.register(EntityRegister.JapaneseRaccoonDog.get(),SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, AbstractJapaneseRaccoonDogEntity::checkRaccoonSpawnRules);
         NetworkAccess.register();
 
         DispenserBlock.registerBehavior(ItemAndBlockRegister.empty_bamboo_cup.get().asItem(), new OptionalDispenseItemBehavior() {
@@ -96,8 +101,8 @@ public class CommonSetUp {
                 }
             }
         });
-        DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-        DispenserBlock.registerBehavior(Items.BOWL, new OptionalDispenseItemBehavior() {
+        /*DispenserBlock.registerBehavior(Items.BOWL, new OptionalDispenseItemBehavior() {
+            DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
             protected ItemStack execute(BlockSource source, ItemStack stack) {
                 Level level = source.getLevel();
                 Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
@@ -117,11 +122,11 @@ public class CommonSetUp {
                 return super.execute(source, stack);
             }
         });
-
+*/
 
         DispenserBlock.registerBehavior(ItemAndBlockRegister.rice_crop.get(), new OptionalDispenseItemBehavior() {
             protected ItemStack execute(BlockSource source, ItemStack stack) {
-                Level level = source.getLevel();
+               Level level = source.getLevel();
                 Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
                 BlockPos blockpos = source.getPos().relative(direction);
                 BlockState blockstate = level.getBlockState(blockpos);
@@ -131,9 +136,9 @@ public class CommonSetUp {
                     if (recipe.isPresent()) {
                         this.setSuccess(true);
                         stack.shrink(1);
-                        defaultDispenseItemBehavior.dispense(source, recipe.get().getResultItem().copy());
+                        dispense(source, recipe.get().getResultItem().copy());
                         for(int i=0;i<recipe.get().getSubResultItems().size();i++) {
-                            defaultDispenseItemBehavior.dispense(source, recipe.get().getSubResultItems().get(i).copy());
+                            dispense(source, recipe.get().getSubResultItems().get(i).copy());
                         }
                         return stack;
                     }

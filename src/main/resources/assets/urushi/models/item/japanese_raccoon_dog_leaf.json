@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "urushi:item/leaf_of_japanese_raccoon_dog"
+    }
+}

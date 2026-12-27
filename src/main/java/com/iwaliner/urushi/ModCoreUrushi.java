@@ -3,6 +3,7 @@ package com.iwaliner.urushi;
 import com.iwaliner.urushi.block.*;
 import com.iwaliner.urushi.blockentity.ShichirinBlockEntity;
 
+import com.iwaliner.urushi.entiity.CushionEntity;
 import com.iwaliner.urushi.network.AdditionalHeartProvider;
 import com.iwaliner.urushi.network.FramedBlockTextureConnectionData;
 import com.iwaliner.urushi.network.FramedBlockTextureConnectionProvider;
@@ -22,14 +23,19 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.MinecartChest;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.level.Level;
@@ -55,6 +61,8 @@ import net.minecraftforge.event.entity.player.*;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.SleepFinishedTimeEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
@@ -559,6 +567,10 @@ public class ModCoreUrushi {
         if(removedItemList.contains(stack.getItem())){
             UrushiUtils.setInfoWithColor(event.getToolTip(),"removed",ChatFormatting.YELLOW);
         }
+        if(block==ItemAndBlockRegister.uncooled_plutonic_rock.get()||block==ItemAndBlockRegister.uncooled_volcanic_rock.get()){
+            UrushiUtils.setInfo(event.getToolTip(),"uncooled_rock_from_volcano");
+            UrushiUtils.setInfoWithColor(event.getToolTip(),"can_destroy_by_piston",ChatFormatting.YELLOW);
+        }
         if(stack.getItem()==Item.byBlock(ItemAndBlockRegister.cypress_sapling.get())){
             UrushiUtils.setInfo(event.getToolTip(),"cypress_sapling");
         }else if(stack.getItem()==Item.byBlock(ItemAndBlockRegister.japanese_cedar_sapling.get())){
@@ -672,7 +684,28 @@ public class ModCoreUrushi {
             });
         }
     }
+    /**エンティティを右クリックしたときのイベント**/
+    @SubscribeEvent
+    public void EntityRightClickEvent(PlayerInteractEvent.EntityInteract event) {
 
+        Player player=event.getEntity();
+        ItemStack stack=event.getItemStack();
+        Entity clickedEntity=event.getTarget();
+        if(stack.getItem()==ItemAndBlockRegister.ghost_core.get()){
+            if(canSetInvisibleByGhostCore(clickedEntity)){
+                clickedEntity.setInvisible(!clickedEntity.isInvisible());
+                stack.shrink(1);
+                event.getLevel().playSound(player,player.blockPosition(),SoundEvents.PUMPKIN_CARVE,SoundSource.BLOCKS);
+                event.setCanceled(true);
+            }
+        }
+    }
+    private boolean canSetInvisibleByGhostCore(Entity entity){
+        if(entity instanceof ItemFrame){
+            return true;
+        }
+        return false;
+    }
     @SubscribeEvent
     public void ElementPaperCraftEvent(PlayerInteractEvent.RightClickBlock event) {
 

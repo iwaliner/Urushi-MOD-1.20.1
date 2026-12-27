@@ -69,8 +69,8 @@ public class OniModel<T extends PathfinderMob> extends HumanoidModel<T> {
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         super.renderToBuffer(poseStack,vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        oniHorn1.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        oniHorn2.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        //oniHorn1.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        //oniHorn2.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
     }
     public void setAllVisible(boolean p_103419_) {
         super.setAllVisible(p_103419_);

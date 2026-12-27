@@ -184,10 +184,10 @@ public abstract class AbstractReiryokuStorableBlockEntity extends BlockEntity im
 
                             /**最大貯蔵量の近辺の処理をまだ書いてない*/
                         } else {
-                            for (int i = 0; i < receiveAmount; i++) {
+                            /*for (int i = 0; i < receiveAmount; i++) {
                                 ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 1.5D, pos.getZ(), ElementUtils.getOverflowStack(this.getStoredElementType()));
                                 level.addFreshEntity(itemEntity);
-                            }
+                            }*/
                         }
                     }else{
                         blockEntity.setReceiveAmount(0);

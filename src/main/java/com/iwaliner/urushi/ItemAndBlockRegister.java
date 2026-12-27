@@ -1131,6 +1131,15 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> bamboo_basket =BW("bamboo_basket","a",-1,() -> {return new BambooBasketBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.BAMBOO).strength(0.5F, 10.0F));});
     public static final RegistryObject<Item> bamboo_charcoal =IW("bamboo_charcoal");
     public static final RegistryObject<Block> bamboo_charcoal_block =BW("bamboo_charcoal_block","a",-1,() -> {return new FlammableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.BAMBOO).strength(0.5F, 10.0F));});
+    public static final RegistryObject<Block> rice_crop =BF("rice_crop","h",-1,() -> {return new RiceCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
+    public static final RegistryObject<Block> azuki_crop =BF("azuki_crop","h",-1,() -> {return new UrushiCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
+    public static final RegistryObject<Block> soy_crop =BF("soy_crop","h",-1,() -> {return new UrushiCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
+    public static final RegistryObject<Block> green_onion_crop =BF("green_onion_crop","h",-1,() -> {return new UrushiCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
+    public static final RegistryObject<Item> rice_malt =ITEMS.register("rice_malt", () -> {return new ToolchipItem((new Item.Properties()),"rice_malt");});
+    public static final RegistryObject<Item> straw =ITEMS.register("straw", () -> {return new ToolchipItem((new Item.Properties()),"senbakoki");});
+    public static final RegistryObject<Item> raw_rice =ITEMS.register("raw_rice", () -> {return new ToolchipItem((new Item.Properties()),"senbakoki","use_for_cauldron");});
+
+    public static final RegistryObject<Item> seasoning_for_gomoku_gohan =ITEMS.register("seasoning_for_gomoku_gohan", () -> {return new ToolchipItem((new Item.Properties()),"use_for_cauldron");});
     public static final RegistryObject<Block> tawara =BF("tawara","h",-1,() -> {return new TawaraBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(0.2F, 3.0F).sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));});
     public static final RegistryObject<Block> paddy_field =BN("paddy_field","s",-1,() -> {return new FarmBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WATER).strength(0.6F, 3.0F).sound(SoundType.GRAVEL).isViewBlocking(ItemAndBlockRegister::always).isSuffocating(ItemAndBlockRegister::always));});
     public static final RegistryObject<Block> senbakoki =BF("senbakoki","a",-1,() -> {return new SenbakokiBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.6F, 10.0F).sound(SoundType.WOOD));});
@@ -1144,7 +1153,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> fermentation_barrel_with_rice_malt =BN("fermentation_barrel_with_rice_malt","a",-1,() -> {return new FermentationBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(0.5F, 10.0F));});
     public static final RegistryObject<Block> fermentation_barrel_with_shikomi_miso =BN("fermentation_barrel_with_shikomi_miso","a",-1,() -> {return new FermentationBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(0.5F, 10.0F));});
     public static final RegistryObject<Block> fermentation_barrel_with_miso =BN("fermentation_barrel_with_miso","a",-1,() -> {return new FermentationBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(0.5F, 10.0F));});
-     public static final RegistryObject<Block> kettle =BF("kettle","p",-1,() -> {return new KettleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1F, 10.0F).requiresCorrectToolForDrops());});
+    public static final RegistryObject<Block> kettle =BF("kettle","p",-1,() -> {return new KettleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1F, 10.0F).requiresCorrectToolForDrops());});
     public static final RegistryObject<Block> hibachi =BF("hibachi","a",-1,() -> {return new HibachiBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1F, 10.0F).sound(SoundType.WOOD).noOcclusion().lightLevel((p_235470_0_) -> {return 10;}));});
     public static final RegistryObject<Block> tea_bush =BF("tea_bush","h",-1,() -> {return new TeaBushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(SoundType.AZALEA).strength(0.3F, 1.0F).randomTicks());});
 
@@ -1159,15 +1168,6 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> unfinished_shichirin =B("unfinished_shichirin","p",-1,() -> {return new UnfinishedShichirinBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.STONE).strength(1F, 10.0F).requiresCorrectToolForDrops());});
     public static final RegistryObject<Block> shichirin =BM("shichirin","p",-1,() -> {return new ShichirinBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.STONE).strength(1F, 10.0F).requiresCorrectToolForDrops().dynamicShape());});
     public static final RegistryObject<Item> uchiwa =ITEMS.register("uchiwa", () -> {return new UchiwaItem((new Item.Properties()).durability(5120));});
-    public static final RegistryObject<Block> rice_crop =BF("rice_crop","h",-1,() -> {return new RiceCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
-    public static final RegistryObject<Block> azuki_crop =BF("azuki_crop","h",-1,() -> {return new UrushiCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
-    public static final RegistryObject<Block> soy_crop =BF("soy_crop","h",-1,() -> {return new UrushiCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
-    public static final RegistryObject<Block> green_onion_crop =BF("green_onion_crop","h",-1,() -> {return new UrushiCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).sound(SoundType.GRASS).randomTicks().noCollission().instabreak().pushReaction(PushReaction.DESTROY));});
-    public static final RegistryObject<Item> rice_malt =ITEMS.register("rice_malt", () -> {return new ToolchipItem((new Item.Properties()),"rice_malt");});
-    public static final RegistryObject<Item> straw =ITEMS.register("straw", () -> {return new ToolchipItem((new Item.Properties()),"senbakoki");});
-    public static final RegistryObject<Item> raw_rice =ITEMS.register("raw_rice", () -> {return new ToolchipItem((new Item.Properties()),"senbakoki","use_for_cauldron");});
-
-    public static final RegistryObject<Item> seasoning_for_gomoku_gohan =ITEMS.register("seasoning_for_gomoku_gohan", () -> {return new ToolchipItem((new Item.Properties()),"use_for_cauldron");});
     public static final RegistryObject<Item> rice =ITEMS.register("rice", () -> {return new PlaceableFoodItem(()->EntityRegister.RiceFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.Rice));});
     public static final RegistryObject<Item> tkg =ITEMS.register("tkg", () -> {return new PlaceableFoodItem(()->EntityRegister.TKGFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.TKG));});
     public static final RegistryObject<Item> sekihan =ITEMS.register("sekihan", () -> {return new PlaceableFoodItem(()->EntityRegister.SekihanFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.Sekihan));});
@@ -1200,6 +1200,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Item> miso_soup =ITEMS.register("miso_soup", () -> {return new PlaceableFoodItem(()->EntityRegister.MisoSoupFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.MisoSoup));});
     public static final RegistryObject<Item> hiyayakko =ITEMS.register("hiyayakko", () -> {return new Item((new Item.Properties()).food(FoodUrushi.Hiyayakko));});
     public static final RegistryObject<Item> aburaage =ITEMS.register("abura_age", () -> {return new PlaceableFoodItem(()->EntityRegister.AburaageFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.Aburaage));});
+    public static final RegistryObject<Item> fried_ball =IF("fried_ball");
     //public static final RegistryObject<Item> tonkatsu =ITEMS.register("tonkatsu", () -> {return new Item((new Item.Properties()).food(FoodUrushi.Tonkatsu).tab(ModCoreUrushi.UrushiFoodTab));});
     public static final RegistryObject<Item> roasted_shiitake =ITEMS.register("roasted_shiitake", () -> {return new Item((new Item.Properties()).food(FoodUrushi.Shiitake));});
     public static final RegistryObject<Item> so =ITEMS.register("so", () -> {return new Item((new Item.Properties()).food(FoodUrushi.So));});
@@ -1208,6 +1209,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> dough =BF("dough","n",-1,() -> {return new TwoDirectionShapedBlock(3.0D, 0.0D, 0D, 13.0D, 2.0D, 16.0D,true,BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).instabreak().sound(SoundType.WOOD));});
     public static final RegistryObject<Block> udon =BF("udon","n",-1,() -> {return new NoodleBlock(2.0D, 0.0D, 0D, 14.0D, 2.0D, 16.0D,true,BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).instabreak().sound(SoundType.WOOD));});
     public static final RegistryObject<Item> kitsune_udon =ITEMS.register("kitsune_udon", () -> {return new PlaceableFoodItem(()->EntityRegister.KitsuneUdonFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.KitsuneUdon));});
+    public static final RegistryObject<Item> tanuki_udon =ITEMS.register("tanuki_udon", () -> {return new PlaceableFoodItem(()->EntityRegister.TanukiUdonFoodEntity.get(),(new Item.Properties()).food(FoodUrushi.KitsuneUdon));});
     public static final RegistryObject<Block> salt_and_sand =BF("salt_and_sand","s",-1,() -> {return new SaltAndSandBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1F, 10F).sound(SoundType.SAND));});
     public static final RegistryObject<Item> salt =ITEMS.register("salt", () -> {return new ToolchipItem((new Item.Properties()),"salt");});
     public static final RegistryObject<Item> kanten_powder =IF("kanten_powder");
@@ -1244,7 +1246,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> mandarin_sapling =BW("mandarin_sapling","a",-1,() -> {return new FlammableSaplingBlock(new MandarinTreeGrower(),BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(SoundType.AZALEA_LEAVES).pushReaction(PushReaction.DESTROY).noCollission().instabreak().randomTicks());});
     public static final RegistryObject<Block> mandarin_leaves =BW("mandarin_leaves","h",-1,() -> {return new BearingMandarinLeavesBlock(BlockBehaviour.Properties.of().strength(0.2F).randomTicks().sound(SoundType.AZALEA_LEAVES).mapColor(MapColor.COLOR_GREEN).noOcclusion().isValidSpawn(ItemAndBlockRegister::never).isSuffocating(ItemAndBlockRegister::never).isViewBlocking(ItemAndBlockRegister::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(ItemAndBlockRegister::never));});
     public static final RegistryObject<Item> mandarin =ITEMS.register("mandarin", () -> {return new PlaceableFoodItem(()->EntityRegister.MandarinFoodEntity.get(),(new Item.Properties()));});
-    public static final RegistryObject<Item> mandarin_slice =ITEMS.register("mandarin_slice", () -> {return new Item((new Item.Properties()).food(FoodUrushi.MandarinSlice));});
+    public static final RegistryObject<Item> mandarin_slice =ITEMS.register("mandarin_slice", () -> {return new ToolchipItem((new Item.Properties()).food(FoodUrushi.MandarinSlice),"raccoon_food");});
     public static final RegistryObject<Block> plate =BF("plate","p",-1,() -> {return new PlateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.GLASS).strength(0.5F, 10.0F));});
     public static final RegistryObject<Item> wood_chip =I("wood_chip");
     public static final RegistryObject<Item> gold_leaf =IW("gold_leaf");
@@ -1368,7 +1370,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> ghost_red_kakuriyo_portal_frame =BN("ghost_red_kakuriyo_portal_frame","a",-1,() -> {return new GhostRotatedPillarBlock(false,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOD).strength(2.0F, 10.0F).noLootTable().noOcclusion().isRedstoneConductor(ItemAndBlockRegister::never).isSuffocating(ItemAndBlockRegister::never).isViewBlocking(ItemAndBlockRegister::never));});
     public static final RegistryObject<Block> black_kakuriyo_portal_frame =BN("black_kakuriyo_portal_frame","a",-1,() -> {return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.WOOD).strength(2.0F, 10.0F).noLootTable());});
     public static final RegistryObject<Block> ghost_black_kakuriyo_portal_frame =BN("ghost_black_kakuriyo_portal_frame","a",-1,() -> {return new GhostBlock(false,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.WOOD).strength(2.0F, 10.0F).noLootTable().noOcclusion().isRedstoneConductor(ItemAndBlockRegister::never).isSuffocating(ItemAndBlockRegister::never).isViewBlocking(ItemAndBlockRegister::never));});
-    public static final RegistryObject<Item> ghost_core =I("ghost_core");
+    public static final RegistryObject<Item> ghost_core =ITEMS.register("ghost_core", () -> {return new ToolchipItem((new Item.Properties()),"ghost_core");});
     public static final RegistryObject<Block> ghost_lantern =B("ghost_lantern","h",-1,() -> {return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).pushReaction(PushReaction.DESTROY).strength(0.2F, 1.0F).sound(SoundType.WET_GRASS).lightLevel((p_235470_0_) -> {return 12;}).noOcclusion());});
     public static final RegistryObject<Block> pink_ghost_lantern =B("pink_ghost_lantern","h",-1,() -> {return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).pushReaction(PushReaction.DESTROY).strength(0.2F, 1.0F).sound(SoundType.WET_GRASS).lightLevel((p_235470_0_) -> {return 12;}).noOcclusion());});
     public static final RegistryObject<Block> light_purple_ghost_lantern =B("light_purple_ghost_lantern","h",-1,() -> {return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).pushReaction(PushReaction.DESTROY).strength(0.2F, 1.0F).sound(SoundType.WET_GRASS).lightLevel((p_235470_0_) -> {return 12;}).noOcclusion());});
@@ -1380,6 +1382,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> ghost_sand_coast =B("ghost_sand_coast","s",-1,() -> {return new GhostBlock(true,BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.SAND).strength(1F).noOcclusion().isRedstoneConductor(ItemAndBlockRegister::never).isSuffocating(ItemAndBlockRegister::never).isViewBlocking(ItemAndBlockRegister::never).requiresCorrectToolForDrops());});
     public static final RegistryObject<Block> ghost_wattle_and_daub =B("ghost_wattle_and_daub","s",-1,() -> {return new GhostBlock(true,BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).sound(SoundType.GRAVEL).strength(1F).noOcclusion().isRedstoneConductor(ItemAndBlockRegister::never).isSuffocating(ItemAndBlockRegister::never).isViewBlocking(ItemAndBlockRegister::never).requiresCorrectToolForDrops());});
     public static final RegistryObject<Block> ghost_concrete =B("ghost_concrete","p",-1,() -> {return new GhostBlock(true,BlockBehaviour.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1F).noOcclusion().isRedstoneConductor(ItemAndBlockRegister::never).isSuffocating(ItemAndBlockRegister::never).isViewBlocking(ItemAndBlockRegister::never).requiresCorrectToolForDrops());});
+    public static final RegistryObject<Item> japanese_raccoon_dog_leaf =ITEMS.register("japanese_raccoon_dog_leaf", () -> {return new LeafOfJapaneseRaccoonDogItem((new Item.Properties()));});
     public static final RegistryObject<Item> wood_element_magatama =ITEMS.register("wood_element_magatama", () -> {return new WoodMagatamaItem((new Item.Properties()).stacksTo(1));});
     public static final RegistryObject<Item> fire_element_magatama =ITEMS.register("fire_element_magatama", () -> {return new FireMagatamaItem((new Item.Properties()).stacksTo(1));});
     public static final RegistryObject<Item> earth_element_magatama =ITEMS.register("earth_element_magatama", () -> {return new EarthMagatamaItem((new Item.Properties()).stacksTo(1));});
@@ -1473,6 +1476,10 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Block> earth_element_hokora =BM("earth_element_hokora","p",-1,() -> {return new HokoraBlock(ElementType.EarthElement,"earth_hokora",BlockBehaviour.Properties.of().mapColor(MapColor.EMERALD).sound(SoundType.STONE).strength(1.0F, 10.0F));});
     public static final RegistryObject<Block> metal_element_hokora =BM("metal_element_hokora","p",-1,() -> {return new HokoraBlock(ElementType.MetalElement,"metal_hokora",BlockBehaviour.Properties.of().mapColor(MapColor.EMERALD).sound(SoundType.STONE).strength(1.0F, 10.0F));});
     public static final RegistryObject<Block> water_element_hokora =BM("water_element_hokora","p",-1,() -> {return new HokoraBlock(ElementType.WaterElement,"water_hokora",BlockBehaviour.Properties.of().mapColor(MapColor.EMERALD).sound(SoundType.STONE).strength(1.0F, 10.0F));});
+    public static final RegistryObject<Block> uncooled_volcanic_rock =BM("uncooled_volcanic_rock","p",-1,() -> {return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(1.5F, 30.0F).sound(SoundType.GILDED_BLACKSTONE).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.DESTROY));});
+    public static final RegistryObject<Block> uncooled_plutonic_rock =BM("uncooled_plutonic_rock","p",-1,() -> {return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(1.5F, 30.0F).sound(SoundType.GILDED_BLACKSTONE).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.DESTROY));});
+    public static final RegistryObject<Block> volcano =BM("volcano","p",-1,() -> {return new VolcanoBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5F, 30.0F).sound(SoundType.GILDED_BLACKSTONE).requiresCorrectToolForDrops().noOcclusion());});
+
 
     public static final RegistryObject<Item> amber_igniter =ITEMS.register("amber_igniter", () -> {return new AmberIgniterItem((new Item.Properties()).durability(512));});
     public static final RegistryObject<Item> knockback_jufu_stamp =IStamp("knockback_jufu_stamp");
@@ -1530,6 +1537,7 @@ public class ItemAndBlockRegister {
     public static final RegistryObject<Item> ghost_spawn_egg =ITEMS.register("ghost_spawn_egg", () -> {return new ForgeSpawnEggItem(EntityRegister.Ghost, 14283506, 14014157,(new Item.Properties()));});
     public static final RegistryObject<Item> giant_skeleton_spawn_egg =ITEMS.register("giant_skeleton_spawn_egg", () -> {return new ForgeSpawnEggItem(EntityRegister.GianntSkeleton, 12698049, 4802889,(new Item.Properties()));});
     public static final RegistryObject<Item> kakuriyo_villager_spawn_egg =ITEMS.register("kakuriyo_villager_spawn_egg", () -> {return new ForgeSpawnEggItem(EntityRegister.KakuriyoVillager, 16638153, 16734589,(new Item.Properties()));});
+    public static final RegistryObject<Item> japanese_raccoon_dog_spawn_egg =ITEMS.register("japanese_raccoon_dog_spawn_egg", () -> {return new ForgeSpawnEggItem(EntityRegister.JapaneseRaccoonDog, 0xC0A37B, 0x2D2010,(new Item.Properties()));});
     public static final RegistryObject<Block> coin =B("coin","p",-1,() -> {return new CoinBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.STONE).strength(0.5F, 10.0F).noOcclusion());});
     public static final RegistryObject<Item> sakura_head =ITEMS.register("sakura_head", () -> {return new SakuraHeadItem("sakura_head",(new Item.Properties()).stacksTo(1));});
     public static final RegistryObject<Item> kakuriyo_chronicles_1 =ITEMS.register("kakuriyo_chronicles_1", () -> {return new TranslatableBookItem((new Item.Properties()));});
@@ -1583,6 +1591,8 @@ public class ItemAndBlockRegister {
                 output.accept(empty_bamboo_cup.get());
                 output.accept(water_bamboo_cup.get());
                 output.accept(straw.get());
+                output.accept(japanese_raccoon_dog_leaf.get());
+                output.accept(ghost_core.get());
                 //output.accept(kakuriyo_chronicles_1.get());
             })
             .build());
@@ -1666,6 +1676,7 @@ public class ItemAndBlockRegister {
                 output.accept(onsen_egg.get());
                 output.accept(noodle_knife.get());
                 output.accept(kitsune_udon.get());
+                output.accept(tanuki_udon.get());
                 output.accept(salt.get());
                 output.accept(soy_source_ramen.get());
                 output.accept(miso_ramen.get());

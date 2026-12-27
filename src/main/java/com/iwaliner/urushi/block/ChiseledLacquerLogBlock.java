@@ -3,6 +3,8 @@ package com.iwaliner.urushi.block;
 
 import com.iwaliner.urushi.FluidRegister;
 import com.iwaliner.urushi.ItemAndBlockRegister;
+import com.iwaliner.urushi.entiity.food.FoodEntity;
+import com.iwaliner.urushi.item.PlaceableFoodItem;
 import com.iwaliner.urushi.util.ElementType;
 import com.iwaliner.urushi.util.ElementUtils;
 import com.iwaliner.urushi.util.UrushiUtils;
@@ -22,6 +24,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
@@ -59,6 +62,7 @@ public class ChiseledLacquerLogBlock extends HorizonalRotateBlock{
     public ChiseledLacquerLogBlock(Properties p_i48377_1_) {
         super(p_i48377_1_);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FILLED, Boolean.valueOf(false)));
+        DispenserBlock.registerBehavior(Items.BOWL, DISPENSE_ITEM_BEHAVIOR);
     }
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
@@ -190,4 +194,26 @@ public class ChiseledLacquerLogBlock extends HorizonalRotateBlock{
     public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return 60;
     }
+    public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new OptionalDispenseItemBehavior() {
+        protected ItemStack execute(BlockSource source, ItemStack stack) {
+            if(stack.getItem()==Items.BOWL){
+                Level level = source.getLevel();
+                Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
+                BlockPos blockpos = source.getPos().relative(direction);
+                BlockState blockstate = level.getBlockState(blockpos);
+                if (blockstate.getBlock() instanceof ChiseledLacquerLogBlock) {
+                    if (blockstate.getValue(ChiseledLacquerLogBlock.FILLED)) {
+                        setSuccess(true);
+                        stack.shrink(1);
+                        level.setBlockAndUpdate(blockpos, ItemAndBlockRegister.chiseled_lacquer_log.get().defaultBlockState().setValue(ChiseledLacquerLogBlock.FILLED, Boolean.valueOf(false)).setValue(ChiseledLacquerLogBlock.FACING, blockstate.getValue(ChiseledLacquerLogBlock.FACING)));
+                        level.gameEvent(null, GameEvent.BLOCK_PLACE, blockpos);
+                        dispense(source, new ItemStack(ItemAndBlockRegister.raw_urushi_ball.get()).copy());
+
+                    }
+                    return stack;
+                }
+            }
+            return super.execute(source, stack);
+        }
+    };
 }

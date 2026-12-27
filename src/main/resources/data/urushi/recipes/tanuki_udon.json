@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+   
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "urushi:udon"
+    },
+    {
+      "item": "urushi:fried_ball"
+    },
+     {
+       "item": "urushi:water_bamboo_cup"
+    }
+  ],
+  "result": {
+    "item": "urushi:tanuki_udon",
+    "count": 1
+  }
+}

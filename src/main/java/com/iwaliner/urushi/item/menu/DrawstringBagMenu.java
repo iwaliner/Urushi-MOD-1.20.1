@@ -2,6 +2,7 @@ package com.iwaliner.urushi.item.menu;
 
 import com.iwaliner.urushi.ItemAndBlockRegister;
 import com.iwaliner.urushi.MenuRegister;
+import com.iwaliner.urushi.item.slot.DrawstringBagPlayerInventorySlot;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -44,7 +45,7 @@ public class DrawstringBagMenu extends AbstractContainerMenu {
         }
 
         for(int i1 = 0; i1 < 9; ++i1) {
-            this.addSlot(new Slot(p_39231_, i1, 8 + i1 * 18, 161 + i));
+            this.addSlot(new DrawstringBagPlayerInventorySlot(p_39231_, i1, 8 + i1 * 18, 161 + i));
         }
 
     }

@@ -2,7 +2,7 @@
   "parent": "urushi:obtain_element_crafting_table_tier1",
   "display": {
     "icon": {
-      "item": "urushi:mirror_tier1"
+      "item": "urushi:mirror"
     },
     "title": {
       "translate": "advancements.urushi.mirror_tier1.title"
@@ -22,7 +22,7 @@
         "items": [
           {
             "items": [
-              "urushi:mirror_tier1"
+              "urushi:mirror"
             ]
           }
         ]

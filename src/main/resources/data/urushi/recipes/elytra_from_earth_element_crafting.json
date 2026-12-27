@@ -2,7 +2,7 @@
   "type": "urushi:earth_element_crafting",
   "ingredients": [
   {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:netherite_block"
     },
     {
 "item": "minecraft:phantom_membrane"
@@ -17,5 +17,5 @@
   "result": {
   "item":"minecraft:elytra"
   },
-  "reiryoku": 300
+  "reiryoku": 1000
 }

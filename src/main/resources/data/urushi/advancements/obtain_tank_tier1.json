@@ -2,7 +2,7 @@
   "parent": "urushi:obtain_mirror_tier1",
   "display": {
     "icon": {
-      "item": "urushi:wood_element_tank_tier1"
+      "item": "urushi:wood_element_tank"
     },
     "title": {
       "translate": "advancements.urushi.tank_tier1.title"
@@ -22,7 +22,7 @@
         "items": [
           {
             "items": [
-              "urushi:wood_element_tank_tier1"
+              "urushi:wood_element_tank"
             ]
           }
         ]
@@ -34,7 +34,7 @@
         "items": [
           {
             "items": [
-              "urushi:fire_element_tank_tier1"
+              "urushi:fire_element_tank"
             ]
           }
         ]
@@ -46,7 +46,7 @@
         "items": [
           {
             "items": [
-              "urushi:earth_element_tank_tier1"
+              "urushi:earth_element_tank"
             ]
           }
         ]
@@ -58,7 +58,7 @@
         "items": [
           {
             "items": [
-              "urushi:metal_element_tank_tier1"
+              "urushi:metal_element_tank"
             ]
           }
         ]
@@ -70,7 +70,7 @@
         "items": [
           {
             "items": [
-              "urushi:water_element_tank_tier1"
+              "urushi:water_element_tank"
             ]
           }
         ]

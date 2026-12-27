@@ -1,5 +1,5 @@
 {
-  "parent": "urushi:obtain_amber_igniter",
+  "parent": "urushi:obtain_uchiwa",
   "display": {
     "icon": {
       "item": "urushi:shichirin"

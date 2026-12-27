@@ -3,6 +3,8 @@ package com.iwaliner.urushi.item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.iwaliner.urushi.util.UrushiUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -110,6 +112,8 @@ public class NormalKatanaItem extends SwordItem {
         });
         AABB axisalignedbb =player.getBoundingBox() .inflate(4.0D, 4.0D, 4.0D);
         List<LivingEntity> list = player.level().getEntitiesOfClass(LivingEntity.class, axisalignedbb);
+
+
         if(!list.isEmpty()) {
             for (LivingEntity entity : list) {
                 if(entity instanceof Player) {

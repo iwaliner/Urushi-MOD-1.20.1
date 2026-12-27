@@ -125,7 +125,12 @@ private java.util.function.Supplier<? extends EntityType<?>> entityType;
         return InteractionResult.PASS;
     }
     @Override
-    public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> list, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack stack, @Nullable Level p_41422_, List<Component> list, TooltipFlag p_41424_) {
         UrushiUtils.setInfo(list,"placeablefood");
+        if(stack.getItem()==ItemAndBlockRegister.tanuki_udon.get()){
+            UrushiUtils.setInfo(list,"tanuki_udon");
+        }else if(stack.getItem()==ItemAndBlockRegister.mandarin.get()){
+            UrushiUtils.setInfo(list,"raccoon_food");
+        }
     }
 }

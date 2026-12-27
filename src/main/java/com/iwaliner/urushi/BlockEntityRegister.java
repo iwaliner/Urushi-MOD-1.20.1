@@ -44,6 +44,7 @@ public class BlockEntityRegister {
     public static final RegistryObject<BlockEntityType<SpikeBlockEntity>> Spike=Tiles.register("spike", () -> BlockEntityType.Builder.of(SpikeBlockEntity::new, ItemAndBlockRegister.spike.get()).build(null));
     public static final RegistryObject<BlockEntityType<MarkerBlockEntity>> Marker=Tiles.register("marker", () -> BlockEntityType.Builder.of(MarkerBlockEntity::new, ItemAndBlockRegister.marker.get()).build(null));
     public static final RegistryObject<BlockEntityType<FillerBlockEntity>> Filler=Tiles.register("filler", () -> BlockEntityType.Builder.of(FillerBlockEntity::new, ItemAndBlockRegister.filler.get()).build(null));
+    public static final RegistryObject<BlockEntityType<VolcanoBlockEntity>> Volcano=Tiles.register("volcano", () -> BlockEntityType.Builder.of(VolcanoBlockEntity::new, ItemAndBlockRegister.volcano.get()).build(null));
 
 
 
