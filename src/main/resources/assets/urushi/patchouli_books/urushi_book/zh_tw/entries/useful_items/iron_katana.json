@@ -1,0 +1,23 @@
+{
+  "name": "打刀",
+  "category": "urushi:useful_items",
+  "icon": "urushi:iron_katana",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "左鍵可以拔刀對單體進行攻擊，但不會發生橫掃。$(br2)右鍵可以拔刀向前突進，並對路徑上的生物造成攻擊力一半的傷害。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:iron_katana",
+      "text": ""
+    }
+    
+  ]
+}

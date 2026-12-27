@@ -1,0 +1,35 @@
+{
+  "name": "抽屜櫃",
+  "category": "urushi:useful_items",
+  "icon": "urushi:wooden_cabinetry",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "使用8個木材半磚可以合成抽屜櫃半磚，一個抽屜櫃半磚和一個原版儲物箱的容量相等。$(br)使用兩個抽屜櫃半磚以合成抽屜櫃，再使用2個抽屜櫃以合成大型抽屜櫃，內容也是等倍擴大。$(br)抽屜櫃也可以被染色。$(br2)下一頁繼續。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "抽屜櫃半磚",
+      "recipe": "urushi:wooden_cabinetry_slab",
+      "text": "與儲物箱容量相等"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "抽屜櫃",
+      "recipe": "urushi:wooden_cabinetry",
+      "text": "與大型儲物箱容量相等"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "大型抽屜櫃",
+      "recipe": "urushi:doubled_wooden_cabinetry",
+      "text": "是大型儲物箱容量的2倍"
+    }
+    
+  ]
+}

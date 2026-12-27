@@ -1,0 +1,218 @@
+{
+  "name": "法術及其推進流程",
+  "category": "urushi:magic",
+  "icon": "urushi:wood_enhanced_jadeite",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 5,
+  "pages": [
+   {
+      "type": "patchouli:text",
+      "text": "漆MOD以五行思想為藍本，你可以自由操縱木氣、火氣、土氣、金氣、水氣共5種元素的靈力及對應的法術種種。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(br)本書中將全部以木氣元素為例，對法術系統進行介紹。$(br2)其他元素的內容大同小異，基本的方法是類似的。"
+    },
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:sazare_ishi",
+        "count": 1
+      },
+      "text": "首先前往幽世維度的柳杉森林，取得蝕刻石塊。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "",
+      "images": [
+        "urushi:textures/gui/patchouli/sazare_ishi.png"
+      ]
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:shide",
+      "text": "使用紙合成紙垂。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_element_paper",
+        "count": 1
+      },
+      "text": "使用紙垂右鍵木氣元素方塊，就可以將其變為木氣紙垂。$(br2)其他的元素的也類似，後文不再贅述。"
+    },
+     {
+      "type": "patchouli:text",
+      "text": "合成數個木氣磐座以獲取靈力。$(br2)將木氣方塊放置在磐座有2個紙垂的那面時，木氣方塊將會被磐座所吸取，每1塊方塊轉化為5點靈力。$(br2)右鍵磐座可以查看目前的靈力儲量。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:wood_element_sacred_rock",
+      "text": "獲取靈力的優質方塊：$(br)木氣 - 甘蔗、竹子、桂竹$(br)火氣：火、鬼燈球$(br)土氣：泥土、靈魂沙$(br)金氣：鵝卵石$(br)水氣：仙人掌、海帶、雪"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:petrified_log_with_wood_amber",
+        "count": 1
+      },
+      "text": "在割開的漆木原木上方放置黃泉石或黃泉石鵝卵石，並且附近存在特定動物（見下頁）的情况下，$(br)一定時間後將會吸取動物，並將割開的漆木原木轉化為含各元素琥珀的硅化原木。$(br2)可以使用坐墊來固定動物。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "各元素對應的動物：$(br)木氣 - 雞    火氣 - 綿羊$(br)土氣 - 牛    金氣 - 馬$(br)水氣 - 豬",
+      "images": [
+        "urushi:textures/gui/patchouli/petrified_log_with_amber.png"
+      ]
+    },
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_amber",
+        "count": 1
+      },
+      "text": "破壞含木氣琥珀的硅化原木后將會掉落木氣琥珀，其他元素同理。$(br2)注：簡單來說，“硅化木”是木頭在地下長年累月後變成的化石。$(br)“琥珀”則是樹液在地下長年累月後形成的寶石或礦物。"
+    },
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:petrified_log",
+        "count": 1
+      },
+      "text": "當割開的漆木原木上方放置黃泉石或黃泉石鵝卵石，且附近沒有動物存在的情況下，割開的漆木原木將會變成硅化原木。$(br2)硅化木及其制品需要使用鎬來挖掘，並且這些方塊不會因為被火點燃而燃燒至燼。"
+    },
+     {
+      "type": "patchouli:text",
+      "text": "靈力觀測鏡可以讓配置更輕鬆。$(br2)裝備在頭上後，透過靈力觀測鏡可以觀測靈力輸送的路徑（哪怕沒有正在輸送靈力）。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:visualization_goggles",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "木氣噴口可以從方塊中輸出靈力。$(br2)右鍵能夠輸出靈力的方塊的側面以設置靈力噴口，並在傳輸途徑另一端存在接收方塊的時候，將會自動開始傳輸靈力；每1個粒子會傳輸1點靈力。$(br2)使用紅石充能可以暫停噴口的靈力傳輸。$(br2)右鍵可以確認噴口內目前的靈力儲量。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:wood_element_emitter",
+      "text": ""
+    },
+     {
+      "type": "patchouli:text",
+      "text": "三寶供盤可以用於儀式。$(br2)右鍵即可將手上的物品放置在三寶供盤上，空手右鍵以取出。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:sanbo",
+      "text": ""
+    },
+     {
+      "type": "patchouli:text",
+      "text": "儀式臺是儀式的核心方塊。$(br2)在儀式臺的四個側面各放上1個樺木三寶供盤後，根據配方將素材放在供盤上，並向儀式臺供給靈力即可開始制作物品的儀式。$(br2)不過，還需要再做一些其他的準備才能正式開始合成儀式。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:wood_element_crafting_table",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "反射鏡能夠改變靈力的輸送軌道。$(br2)它不僅可以面向上下與東西南北共6個方向，還可以調整為北偏東這樣細微的角度。$(br2)當靈力接觸到反射鏡時，會像光的反射一樣，以入射角等大的反射角把靈力路徑反射出去。$(br2)使用靈力觀測鏡來觀察靈力反射后後的走向。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:mirror",
+      "text": ""
+    },
+     {
+      "type": "patchouli:image",
+      "text": "例1",
+      "images": [
+        "urushi:textures/gui/patchouli/mirror_1.png"
+      ]
+    },
+    {
+      "type": "patchouli:image",
+      "text": "例2",
+      "images": [
+        "urushi:textures/gui/patchouli/mirror_2.png"
+      ]
+    },
+    {
+      "type": "patchouli:image",
+      "text": "例3",
+      "images": [
+        "urushi:textures/gui/patchouli/mirror_3.png"
+      ]
+    },
+    {
+      "type": "patchouli:image",
+      "text": "",
+      "images": [
+        "urushi:textures/gui/patchouli/element_crafting.png"
+      ]
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_element_tank_twood_element_tankier1",
+        "count": 1
+      },
+      "text": "大幣是類似於儲罐一樣的裝置。$(br2)大幣可以輸入、輸出或儲存靈力。$(br2)在靈力輸送路徑的交匯處可以使用大幣，來產生路徑上的分歧或合流。"
+    },
+     {
+      "type": "patchouli:image",
+      "text": "",
+      "images": [
+        "urushi:textures/gui/patchouli/tank.png"
+      ]
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_amber",
+        "count": 1
+      },
+      "text": "通過儀式臺可以方便地合成大量的木氣琥珀。$(br2)使用4個生漆或4個打火石以及10點對應靈力，便可以合成琥珀。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_enhanced_jadeite",
+        "count": 1
+      },
+      "text": "受加持的翡翠是很常用的合成素材。$(br2)可以使用1個對應的琥珀和3個翡翠在儀式臺上進行製作。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_element_hokora",
+        "count": 1
+      },
+      "text": "神龕是另一種獲取靈力的方法。$(br2)通過漏斗放入對應的作物（見下頁），便可以生產靈力。每個作物能夠生產5點靈力。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "各元素對應的作物：$(br2)木氣 - 甜莓$(br2)火氣- 小麥$(br2)土氣 - 稻穗$(br2)金氣 - 蔥$(br2)水氣 - 大豆"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:wood_element_magatama",
+        "count": 1
+      },
+      "text": "通過儀式合成的勾玉可以隨身攜帶靈力。$(br2)手持勾玉右鍵大幣，可以將大幣內存儲的靈力轉移到勾玉裡。$(br2)將勾玉放在物品欄裡，可以使用各種各樣需要消耗靈力的物品與道具。"
+    }
+  ]
+}

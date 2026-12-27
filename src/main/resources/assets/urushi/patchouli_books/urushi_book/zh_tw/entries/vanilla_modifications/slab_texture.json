@@ -1,0 +1,24 @@
+{
+  "name": "半磚側面的材質",
+  "category": "urushi:vanilla_modifications",
+  "icon": "minecraft:polished_granite_slab",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "磨製花崗岩、閃長岩、安山岩、黑石等各類磨製石頭對應的半磚側面材質，在原版裡是與其上面一致的。$(br2)如果不喜歡的話，那麼漆MOD也提供了一種側面具有沒有被打磨的材質的這類半磚。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "",
+      "images": [
+        "urushi:textures/gui/patchouli/slab_texture.png"
+      ]
+    }
+    
+  ]
+}

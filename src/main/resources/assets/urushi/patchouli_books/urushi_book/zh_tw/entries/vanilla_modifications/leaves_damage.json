@@ -1,0 +1,17 @@
+{
+  "name": "葉子上的摔落傷害",
+  "category": "urushi:vanilla_modifications",
+  "icon": "minecraft:oak_leaves",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "因為樹葉堆給人的印象很柔軟，所以麥塊裡也得做出這東西。$(br2)因此，裝載了漆MOD的時候，掉到樹葉上將不會受到任何摔落傷害。$(br2)然而，如果玩家的座標中心是並沒有在葉子方塊內，則還是會受到摔落傷害，與黏液塊的邊緣判定類似。$(br)這一項可以在設定檔中進行開關。"
+    }
+    
+  ]
+}

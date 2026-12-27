@@ -1,0 +1,23 @@
+{
+  "name": "竹炭",
+  "category": "urushi:useful_items",
+  "icon": "urushi:bamboo_charcoal",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "燒煉桂竹即可獲得竹炭。竹炭的燒煉時間與原版的煤炭、木炭一致（熔爐內燒煉8個物品）。$(br2)因為桂竹生長速度很快，所以可以作為比木炭或煤炭更經濟的燃料。"
+    },
+     {
+      "type": "patchouli:smelting",
+      "title": "",
+      "recipe": "urushi:bamboo_charcoal",
+      "text": "9個竹炭即可合成竹炭塊。和煤炭塊類似，它的燒煉時間是竹炭的10倍，所以合成整塊後燃燒會更實惠一些。"
+    }
+    
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "降索",
+  "category": "urushi:useful_items",
+  "icon": "urushi:climbing_rope",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "使用降索右鍵可以向下方的地面瞬間放下一條繩索，繩索可以作為梯子進行攀爬。$(br2)無論繩子的長度有多長，在使用時都只消耗1個降索。$(br2)透過降索放下的繩子如沙或礫石一樣為重力方塊，因此可以藉助火把回收。然而，手動放置的繩子並不會受重力影響。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:climbing_rope",
+      "text": ""
+    }
+    
+  ]
+}

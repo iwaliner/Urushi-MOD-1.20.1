@@ -1,0 +1,24 @@
+{
+  "name": "鐵礦沙",
+  "category": "urushi:nature",
+  "icon": "urushi:ironsand_ore",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 45,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "鐵礦沙會在沙漠生態域以外的群系裡，有沙子的地方自然生成。$(br2)破壞鐵礦砂可以獲得砂鐵，以此來鍛冶打刀。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "是鐵礦沙不是鐵礦砂，是砂鐵不是沙鐵",
+      "images": [
+        "urushi:textures/gui/patchouli/ironsand_ore.png"
+      ]
+    }
+    
+  ]
+}

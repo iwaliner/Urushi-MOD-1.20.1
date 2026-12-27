@@ -1,0 +1,19 @@
+{
+  "name": "蛇眼油紙傘",
+  "category": "urushi:magic",
+  "icon": "urushi:open_wagasa",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 20,
+  "pages": [
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:open_wagasa",
+        "count": 1
+      },
+      "text": "右鍵點選即可開關蛇眼油紙傘。$(br2)當蛇眼油紙傘開啟時，將會減緩摔落速度，並免除摔落傷害。$(br2)使用蛇眼油紙傘需要消耗木氣靈力，因此物品欄內需要有存有靈力的木氣勾玉。"
+    }
+  ]
+}

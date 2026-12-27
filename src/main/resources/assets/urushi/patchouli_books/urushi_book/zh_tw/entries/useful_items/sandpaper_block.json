@@ -1,0 +1,23 @@
+{
+  "name": "砂紙塊",
+  "category": "urushi:useful_items",
+  "icon": "urushi:sandpaper_block",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "砂紙塊需要與黏性活塞組合使用。$(br2)使用黏性活塞推動砂紙塊後，就可以打磨附近的方塊；例如可以對原木進行去皮。"
+    },
+     {
+      "type": "patchouli:crafting",
+      "title": "",
+      "recipe": "urushi:sandpaper_block",
+      "text": ""
+    }
+    
+  ]
+}

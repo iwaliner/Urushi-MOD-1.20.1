@@ -1,0 +1,24 @@
+{
+  "name": "扁柏樹",
+  "category": "urushi:nature",
+  "icon": "urushi:cypress_sapling",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "扁柏樹會在針葉林群系下自然生成。$(br2)將4個扁柏樹苗擺放成2x2的形狀後，可以種出大型扁柏樹。$(br2)使用扁柏樹的樹皮可以製作扁柏木塊。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "柏樹一下，你就知道",
+      "images": [
+        "urushi:textures/gui/patchouli/cypress_tree.png"
+      ]
+    }
+    
+  ]
+}

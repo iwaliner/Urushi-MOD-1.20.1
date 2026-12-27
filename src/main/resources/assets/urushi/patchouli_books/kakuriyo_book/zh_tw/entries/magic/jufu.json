@@ -1,0 +1,26 @@
+{
+  "name": "咒符",
+  "category": "urushi:magic",
+  "icon": "urushi:knockback_jufu",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  "sortnum": 35,
+  "pages": [
+     {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:knockback_jufu",
+        "count": 1
+      },
+      "text": "咒符是一種透過消耗勾玉中的靈力來使用的消耗道具。$(br2)不同種類的咒符的效果也各不相同。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "製作咒符所需的符刻印，可以透過在幽世維度中生成的木柱圍圈裡解謎來獲得。",
+      "images": [
+        "urushi:textures/gui/patchouli/wood_circle.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "鬼燈球",
+  "category": "urushi:kakuriyo_travel",
+  "icon": "urushi:lantern_plant_fruit",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "urushi:lantern_plant_fruit",
+        "count": 1
+      },
+      "text": "鬼燈球生長在幽界維度的地上地下等各種地方，最高可生長至2格。$(br2)右鍵結果的鬼燈球植株，可點亮並使其變為亮度為15的光源。$(br2)鬼燈球吃起來還挺「鬼」異的。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "中間的那株已經被點亮了",
+      "images": [
+        "urushi:textures/gui/patchouli/lantern_plant.png"
+      ]
+    }
+    
+  ]
+}

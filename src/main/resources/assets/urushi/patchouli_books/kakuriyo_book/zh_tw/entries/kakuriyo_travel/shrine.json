@@ -1,0 +1,24 @@
+{
+  "name": "神社",
+  "category": "urushi:kakuriyo_travel",
+  "icon": "urushi:red_urushi_door",
+  "priority": true,
+  "advancement": "urushi:obtain_urushi_book",
+  "turnin": "urushi:obtain_urushi_book",
+  
+  "sortnum": 50,
+"pages": [
+    {
+      "type": "patchouli:text",
+      "text": "幽世維度中會生成神社，每個神社內含有3個寶箱。$(br2)在神社裡還有著連接主世界的傳送門。$(br2)如果你不幸遺忘了來幽世時的傳送門，那麼可以藉助神社回去。"
+    },
+    {
+      "type": "patchouli:image",
+      "text": "這就是神社了！",
+      "images": [
+        "urushi:textures/gui/patchouli/shrine.png"
+      ]
+    }
+    
+  ]
+}
