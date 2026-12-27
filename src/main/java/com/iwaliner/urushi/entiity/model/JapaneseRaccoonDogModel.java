@@ -41,7 +41,7 @@ public class JapaneseRaccoonDogModel <T extends JapaneseRaccoonDogEntity> extend
         PartDefinition partdefinition1 = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(1, 5).addBox(-3.0F, -2.0F-h, -5.0F, 8.0F, 6.0F, 6.0F), PartPose.offset(-1.0F, 16.5F, -3.0F));
         partdefinition1.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(8, 1).addBox(-3.0F, -4.0F-h, -4.0F, 2.0F, 2.0F, 1.0F), PartPose.ZERO);
         partdefinition1.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(15, 1).addBox(3.0F, -4.0F-h, -4.0F, 2.0F, 2.0F, 1.0F), PartPose.ZERO);
-        partdefinition1.addOrReplaceChild("nose", CubeListBuilder.create().texOffs(6, 18).addBox(-1.0F, 2.01F-h, -7.0F, 4.0F, 2.0F, 2.0F), PartPose.ZERO);
+        partdefinition1.addOrReplaceChild("nose", CubeListBuilder.create().texOffs(6, 18).addBox(-1.0F+0.5F, 2.01F-h, -7.0F, 3.0F, 2.0F, 2.0F), PartPose.ZERO);
         PartDefinition partdefinition2 = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(24, 15).addBox(-3.0F, 3.999F, -3.5F-h, 6.0F, 11.0F, 6.0F), PartPose.offsetAndRotation(0.0F, 16.0F, -6.0F, ((float)Math.PI / 2F), 0.0F, 0.0F));
         CubeDeformation cubedeformation = new CubeDeformation(0.001F);
         CubeListBuilder cubelistbuilder = CubeListBuilder.create().texOffs(4, 24).addBox(2.0F, 0.5F+1F+h, -1.0F, 2.0F, 4.0F, 2.0F, cubedeformation);

@@ -1,0 +1,35 @@
+{
+  "parent": "urushi:obtain_climbing_rope",
+  "display": {
+    "icon": {
+      "item": "urushi:red_cushion"
+    },
+    "title": {
+      "translate": "advancements.urushi.cushion.title"
+    },
+    "description": {
+      "translate": "advancements.urushi.cushion.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cushion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "urushi:cushions"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cushion"
+    ]
+  ]
+}

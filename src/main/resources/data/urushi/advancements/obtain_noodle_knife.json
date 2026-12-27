@@ -1,0 +1,37 @@
+{
+  "parent": "urushi:root",
+  "display": {
+    "icon": {
+      "item": "urushi:noodle_knife"
+    },
+    "title": {
+      "translate": "advancements.urushi.noodle_knife.title"
+    },
+    "description": {
+      "translate": "advancements.urushi.noodle_knife.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "noodle_knife": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "urushi:noodle_knife"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "noodle_knife"
+    ]
+  ]
+}

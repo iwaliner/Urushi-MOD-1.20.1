@@ -62,7 +62,7 @@ public class ChiseledLacquerLogBlock extends HorizonalRotateBlock{
     public ChiseledLacquerLogBlock(Properties p_i48377_1_) {
         super(p_i48377_1_);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FILLED, Boolean.valueOf(false)));
-        DispenserBlock.registerBehavior(Items.BOWL, DISPENSE_ITEM_BEHAVIOR);
+        //DispenserBlock.registerBehavior(Items.BOWL, DISPENSE_ITEM_BEHAVIOR);
     }
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_49915_) {
@@ -194,7 +194,7 @@ public class ChiseledLacquerLogBlock extends HorizonalRotateBlock{
     public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return 60;
     }
-    public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new OptionalDispenseItemBehavior() {
+    /*public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new OptionalDispenseItemBehavior() {
         protected ItemStack execute(BlockSource source, ItemStack stack) {
             if(stack.getItem()==Items.BOWL){
                 Level level = source.getLevel();
@@ -215,5 +215,5 @@ public class ChiseledLacquerLogBlock extends HorizonalRotateBlock{
             }
             return super.execute(source, stack);
         }
-    };
+    };*/
 }

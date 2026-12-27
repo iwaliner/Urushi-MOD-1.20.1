@@ -1953,7 +1953,15 @@
   "info.urushi.volcano": "土気の送信口を用いて土気の霊力を送ると、10霊力を消費して火山の上に「冷え切っていない火山岩」、下に「冷え切っていない深成岩」を生成する\n1ブロック上と1ブロック下の空間は空けておこう",
   "info.urushi.uncooled_rock_from_volcano": "火山に土気の霊力を送信することで作成できる",
   "info.urushi.can_destroy_by_piston": "ピストンで押すと破壊される",
-  "item.urushi.japanese_raccoon_dog_spawn_egg": "タヌキのスポーンエッグ"
+  "item.urushi.japanese_raccoon_dog_spawn_egg": "タヌキのスポーンエッグ",
+  "advancements.urushi.cushion.title": "ｴｷｾﾝﾄﾘｯｸ駅前座布団販売店(EEZ)",
+  "advancements.urushi.cushion.description": "座布団を手に入れる",
+  "advancements.urushi.noodle_knife.title": "一軒一軒が製麵所",
+  "advancements.urushi.noodle_knife.description": "麺切り包丁を手に入れる",
+  "advancements.urushi.kitsune_udon.title": "赤",
+  "advancements.urushi.kitsune_udon.description": "きつねうどんを手に入れる",
+  "advancements.urushi.tanuki_udon.title": "緑",
+  "advancements.urushi.tanuki_udon.description": "たぬきうどんを手に入れる"
    
    
 }

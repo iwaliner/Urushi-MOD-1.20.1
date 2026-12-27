@@ -1,0 +1,37 @@
+{
+  "parent": "urushi:obtain_noodle_knife",
+  "display": {
+    "icon": {
+      "item": "urushi:tanuki_udon"
+    },
+    "title": {
+      "translate": "advancements.urushi.tanuki_udon.title"
+    },
+    "description": {
+      "translate": "advancements.urushi.tanuki_udon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tanuki_udon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "urushi:tanuki_udon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tanuki_udon"
+    ]
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "urushi:obtain_ghost_core",
+  "parent": "urushi:root",
   "display": {
     "icon": {
       "item": "urushi:silkworm"

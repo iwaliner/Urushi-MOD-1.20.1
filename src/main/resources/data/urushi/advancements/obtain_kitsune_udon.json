@@ -1,0 +1,37 @@
+{
+  "parent": "urushi:obtain_noodle_knife",
+  "display": {
+    "icon": {
+      "item": "urushi:kitsune_udon"
+    },
+    "title": {
+      "translate": "advancements.urushi.kitsune_udon.title"
+    },
+    "description": {
+      "translate": "advancements.urushi.kitsune_udon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kitsune_udon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "urushi:kitsune_udon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kitsune_udon"
+    ]
+  ]
+}

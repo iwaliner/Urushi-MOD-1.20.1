@@ -39,9 +39,10 @@ public class JapaneseRaccoonDogEntity extends AbstractJapaneseRaccoonDogEntity {
         if(this.ticksSinceMorphed > 20*20) {
             float r = this.random.nextFloat();
             float f1 = 0.01F;
-            if (r < 4F*f1 / 5F) {
-                this.setSitting(!this.isSitting()); //座らせる
-            } else if (r < f1) { //化ける
+           // if (r < 4F*f1 / 5F) {
+            //    this.setSitting(!this.isSitting()); //座らせる
+            //} else
+                if (r < f1) { //化ける
                 JapaneseRaccoonDogMorphedCreeprerEntity morphedCreeprerEntity = new JapaneseRaccoonDogMorphedCreeprerEntity(level(), position().x, position().y, position().z, getXRot(), getYRot());
                 morphedCreeprerEntity.setInitTime(10);
                 level().addFreshEntity(morphedCreeprerEntity);

@@ -45,14 +45,11 @@ public class CommonSetUp {
 
     @SubscribeEvent
     public static void commonSetUp(FMLCommonSetupEvent event) {
-    public static void CommonSetUpEvent(FMLCommonSetupEvent event) {
-        SpawnPlacements.register(EntityRegister.Ghost.get(),SpawnPlacements.Type.ON_GROUND, Heightmap.Types.WORLD_SURFACE, Monster::checkMonsterSpawnRules);
-        SpawnPlacements.register(EntityRegister.JapaneseRaccoonDog.get(),SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, AbstractJapaneseRaccoonDogEntity::checkRaccoonSpawnRules);
-        NetworkAccess.register();
-
         event.enqueueWork(() -> { // thread-safe implement
             SpawnPlacements.register(EntityRegister.Ghost.get(), SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.WORLD_SURFACE, Monster::checkMonsterSpawnRules);
+            SpawnPlacements.register(EntityRegister.JapaneseRaccoonDog.get(),SpawnPlacements.Type.NO_RESTRICTIONS,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, AbstractJapaneseRaccoonDogEntity::checkRaccoonSpawnRules);
             NetworkAccess.register();
             registerDispenserBehaviors();
         });
@@ -96,13 +93,9 @@ public class CommonSetUp {
             });
     }
 
-    private static void registerBowlBehavior() {
+   private static void registerBowlBehavior() {
         DispenserBlock.registerBehavior(Items.BOWL, new OptionalDispenseItemBehavior() {
             @Override
-            }
-        });
-        /*DispenserBlock.registerBehavior(Items.BOWL, new OptionalDispenseItemBehavior() {
-            DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
             protected ItemStack execute(BlockSource source, ItemStack stack) {
                 Level level = source.getLevel();
                 BlockPos targetPos = source.getPos()
@@ -129,7 +122,7 @@ public class CommonSetUp {
     }
 
     private static void registerRiceCropBehavior() {
-*/
+
 
         DispenserBlock.registerBehavior(ItemAndBlockRegister.rice_crop.get(), new OptionalDispenseItemBehavior() {
             @Override
@@ -142,22 +135,12 @@ public class CommonSetUp {
                     Optional<SenbakokiRecipe> recipe = Optional.of(level.getRecipeManager())
                             .flatMap(manager -> manager.getRecipeFor(
                                     RecipeTypeRegister.SenbakokiRecipe, new SimpleContainer(stack), level));
-               Level level = source.getLevel();
-                Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
-                BlockPos blockpos = source.getPos().relative(direction);
-                BlockState blockstate = level.getBlockState(blockpos);
-                if (blockstate.getBlock() instanceof SenbakokiBlock) {
-                    Optional<SenbakokiRecipe> recipe = Optional.of(level.getRecipeManager() )
-                            .flatMap(manager -> manager.getRecipeFor(RecipeTypeRegister.SenbakokiRecipe, new SimpleContainer(stack), level));
                     if (recipe.isPresent()) {
                         setSuccess(true);
                         stack.shrink(1);
                         DEFAULT_DISPENSE_ITEM_BEHAVIOR.dispense(source, recipe.get().getResultItem().copy());
                         for (ItemStack subResult : recipe.get().getSubResultItems()) {
                             DEFAULT_DISPENSE_ITEM_BEHAVIOR.dispense(source, subResult.copy());
-                        dispense(source, recipe.get().getResultItem().copy());
-                        for(int i=0;i<recipe.get().getSubResultItems().size();i++) {
-                            dispense(source, recipe.get().getSubResultItems().get(i).copy());
                         }
                         return stack;
                     }
