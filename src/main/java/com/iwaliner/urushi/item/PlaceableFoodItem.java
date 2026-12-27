@@ -45,7 +45,6 @@ private java.util.function.Supplier<? extends EntityType<?>> entityType;
     public PlaceableFoodItem(java.util.function.Supplier<? extends EntityType<?>> p_54694_, Properties p_i48487_1_) {
         super(p_i48487_1_);
         entityType=p_54694_;
-        DispenserBlock.registerBehavior(this, DISPENSE_ITEM_BEHAVIOR);
     }
     public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new DefaultDispenseItemBehavior() {
         protected ItemStack execute(BlockSource source, ItemStack stack) {
